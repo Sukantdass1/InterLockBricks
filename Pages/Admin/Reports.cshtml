@@ -1,0 +1,41 @@
+﻿@page
+@model InterlockBlock.Pages.Admin.ReportsModel
+@{
+    ViewData["Title"] = "Enquiry reports";
+}
+
+<main class="reports-page">
+    <header class="reports-header">
+        <a class="admin-brand" asp-page="/Index"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> INTERLOCK<span>BLOCK</span></a>
+        <div class="reports-user"><span>Signed in as @User.Identity?.Name</span><form method="post" asp-page-handler="Logout"><button class="text-button" type="submit">Sign out ↗</button></form></div>
+    </header>
+    <section class="reports-content">
+        <p class="eyebrow">BUSINESS OVERVIEW</p>
+        <div class="reports-title-row"><div><h1>Your enquiries.</h1><p class="admin-intro">Recent messages from the website contact form.</p></div><a class="button button-outline" asp-page="/Index" asp-fragment="contact">View contact form ↗</a></div>
+        <div class="report-cards">
+            <article class="report-card"><span>ALL ENQUIRIES</span><strong>@Model.Report.TotalInquiries</strong><small>Received from your website</small></article>
+            <article class="report-card"><span>THIS MONTH</span><strong>@Model.Report.ThisMonth</strong><small>Since the start of this month</small></article>
+            <article class="report-card"><span>RECENT MESSAGES</span><strong>@Model.Report.RecentInquiries.Count</strong><small>Showing the latest 100</small></article>
+        </div>
+        <section class="inquiry-panel">
+            <div class="inquiry-panel-heading"><h2>Latest enquiries</h2><span>Newest first</span></div>
+            @if (Model.Report.RecentInquiries.Count == 0)
+            {
+                <div class="empty-state"><span aria-hidden="true">✳</span><h3>No enquiries yet</h3><p>When someone submits the contact form, their message will appear here.</p></div>
+            }
+            else
+            {
+                <div class="inquiry-list">
+                    @foreach (var inquiry in Model.Report.RecentInquiries)
+                    {
+                        <article class="inquiry-item">
+                            <div class="inquiry-meta"><div><h3>@inquiry.Name</h3><a href="mailto:@inquiry.Email">@inquiry.Email</a>@if (!string.IsNullOrWhiteSpace(inquiry.Phone)){<span class="inquiry-phone">@inquiry.Phone</span>}</div><time datetime="@inquiry.SubmittedAt.ToString("O")">@inquiry.SubmittedAt.ToLocalTime().ToString("MMM d, yyyy, h:mm tt")</time></div>
+                            <div class="inquiry-project">@(!string.IsNullOrWhiteSpace(inquiry.ProjectType) ? inquiry.ProjectType : "Project type not specified")</div>
+                            <p class="inquiry-message">@inquiry.Message</p>
+                        </article>
+                    }
+                </div>
+            }
+        </section>
+    </section>
+</main>

@@ -1,0 +1,29 @@
+﻿@page
+@model InterlockBlock.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin sign in";
+}
+
+<main class="admin-shell">
+    <a class="admin-brand" asp-page="/Index"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> INTERLOCK<span>BLOCK</span></a>
+    <section class="admin-login-card">
+        <p class="eyebrow">PRIVATE AREA</p>
+        <h1>Welcome back.</h1>
+        <p class="admin-intro">Sign in to view your contact enquiries and reports.</p>
+        @if (!Model.IsConfigured)
+        {
+            <div class="validation-message" role="alert">Admin access is not configured. Set the Admin__Username and Admin__Password environment variables before signing in.</div>
+        }
+        else
+        {
+            <form method="post" class="admin-form">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="validation-message"></div>
+                <div class="form-row"><label asp-for="Input.Username">Username</label><input asp-for="Input.Username" autocomplete="username" /></div>
+                <div class="form-row"><label asp-for="Input.Password">Password</label><input asp-for="Input.Password" type="password" autocomplete="current-password" /></div>
+                <button class="button button-dark submit-button" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+            </form>
+        }
+        <a class="admin-back-link" asp-page="/Index">← Back to the website</a>
+    </section>
+</main>

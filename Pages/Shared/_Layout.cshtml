@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <title>@ViewData["Title"] - InterlockBlock</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/InterlockBlock.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="brand" asp-area="" asp-page="/Index" aria-label="InterlockBlock home">
+                <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>INTERLOCK<span class="brand-light">BLOCK</span></span>
+            </a>
+            <div class="nav-links">
+                <a asp-page="/Index" asp-fragment="benefits">Why fly ash</a>
+                <a asp-page="/Index" asp-fragment="process">Our process</a>
+                <a class="nav-cta" asp-page="/Index" asp-fragment="contact">Get a quote <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+    </header>
+    <main role="main">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        <a class="brand footer-brand" asp-area="" asp-page="/Index">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>INTERLOCK<span class="brand-light">BLOCK</span></span>
+        </a>
+        <p>Smart fly ash interlocking blocks. Made for the spaces that matter.</p>
+        <a class="footer-admin" asp-page="/Admin/Index">Admin</a>
+        <span class="copyright">© @DateTime.UtcNow.Year InterlockBlock</span>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

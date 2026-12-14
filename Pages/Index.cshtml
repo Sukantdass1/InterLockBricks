@@ -1,0 +1,121 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Fly ash smart interlocking blocks";
+}
+
+<section class="hero" id="home">
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> SMARTER FLY ASH INTERLOCKING BLOCKS</p>
+        <h1>Better blocks.<br /><em>Grounded in good.</em></h1>
+        <p class="hero-intro">Fly ash smart interlocking blocks for homes, boundary walls and commercial buildings. A practical, considered choice for faster builds and comfortable spaces.</p>
+        <div class="hero-actions">
+            <a class="button button-dark" href="#contact">Get a free estimate <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#benefits">Why interlocking? <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-proof"><span class="proof-stars" aria-hidden="true">✳</span><span>Thoughtful work. Dependable results.</span></div>
+    </div>
+    <div class="hero-art">
+        <div class="art-sun"></div>
+        <div class="art-label"><span>FLY ASH BLOCKS</span><span>SMART BY DESIGN</span></div>
+        <img class="hero-product-photo" src="~/images/interlocking-bricks.png" alt="Stack of gray fly ash interlocking blocks" />
+        <div class="art-caption"><span>STRONG FOUNDATIONS. SMARTER MATERIALS.</span><span class="caption-line"></span></div>
+    </div>
+</section>
+
+<section class="trust-strip" aria-label="Our service promise">
+    <span>FLY ASH IN THE MIX</span><span class="strip-dot"></span>
+    <span>FASTER CONSTRUCTION</span><span class="strip-dot"></span>
+    <span>LESS PLASTERING</span><span class="strip-dot"></span>
+    <span>REUSABLE BLOCKS</span>
+</section>
+
+<section class="benefits section-wrap" id="benefits">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">SMARTER MATERIAL FOR EVERYDAY BUILDS</p>
+            <h2>Build better.<br /><em>Build smarter.</em></h2>
+        </div>
+        <p class="section-intro">Fly ash interlocking blocks combine a considered material choice with practical advantages for homes and commercial projects.</p>
+    </div>
+    <div class="benefit-grid">
+        <article class="benefit-card">
+            <span class="benefit-number">01</span><span class="benefit-icon" aria-hidden="true">↗</span>
+            <h3>Faster construction</h3><p>The interlocking format supports efficient laying, helping crews complete construction sooner than many conventional methods.</p>
+        </article>
+        <article class="benefit-card">
+            <span class="benefit-number">02</span><span class="benefit-icon" aria-hidden="true">₹</span>
+            <h3>Lower project costs</h3><p>Efficient installation and reduced finishing work can help lower overall costs. Final savings depend on site conditions and design.</p>
+        </article>
+        <article class="benefit-card">
+            <span class="benefit-number">03</span><span class="benefit-icon" aria-hidden="true">▤</span>
+            <h3>Minimal plastering</h3><p>Precision-shaped blocks create a clean finish that may need little or no plastering, depending on the application.</p>
+        </article>
+        <article class="benefit-card">
+            <span class="benefit-number">04</span><span class="benefit-icon" aria-hidden="true">⌂</span>
+            <h3>Thermal &amp; sound insulation</h3><p>Fly ash blocks can support thermal and sound insulation, with performance depending on block specifications and the complete wall assembly.</p>
+        </article>
+        <article class="benefit-card">
+            <span class="benefit-number">05</span><span class="benefit-icon" aria-hidden="true">⌁</span>
+            <h3>Improved earthquake resistance</h3><p>Interlocking construction can help a structure respond to movement. Seismic performance depends on engineering, site conditions and code-compliant installation.</p>
+        </article>
+        <article class="benefit-card">
+            <span class="benefit-number">06</span><span class="benefit-icon" aria-hidden="true">↻</span>
+            <h3>Eco-friendly &amp; reusable</h3><p>Made with fly ash, a by-product of power generation, these blocks support thoughtful material use and can be reused when carefully dismantled.</p>
+        </article>
+    </div>
+</section>
+
+<section class="process-band" id="process">
+    <div class="process-inner">
+        <div><p class="eyebrow">NO GUESSWORK, JUST GOOD WORK</p><h2>From first hello<br />to <em>finished detail.</em></h2></div>
+        <div class="process-steps">
+            <div class="process-step"><span>01</span><div><h3>Tell us what you have in mind</h3><p>Share a few details about your build and the blocks you need.</p></div></div>
+            <div class="process-step"><span>02</span><div><h3>Get a clear, considered quote</h3><p>We’ll talk through block options, quantities and the right next steps.</p></div></div>
+            <div class="process-step"><span>03</span><div><h3>Build with confidence</h3><p>Choose the right blocks for your project, with careful support from start to completion.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section section-wrap" id="contact">
+    <div class="contact-copy">
+        <p class="eyebrow">LET'S MAKE A GOOD FIRST IMPRESSION</p>
+        <h2>Your project<br />starts <em>right here.</em></h2>
+        <p>Tell us what you're planning. We’ll get back to you to talk through the details and arrange a free estimate.</p>
+        <div class="contact-note"><span class="note-icon" aria-hidden="true">✳</span><span>No pressure. Just helpful advice and a clear next step.</span></div>
+    </div>
+    <form method="post" asp-page-handler="Contact" class="contact-form">
+        @Html.AntiForgeryToken()
+        @if (TempData["ContactSuccess"] is string success)
+        {
+            <div class="form-success" role="status">@success</div>
+        }
+        <div asp-validation-summary="ModelOnly" class="validation-message"></div>
+        <div class="form-row">
+            <label asp-for="Contact.Name">Your name <span>*</span></label>
+            <input asp-for="Contact.Name" placeholder="How should we address you?" autocomplete="name" />
+            <span asp-validation-for="Contact.Name" class="field-error"></span>
+        </div>
+        <div class="form-row form-row-split">
+            <div><label asp-for="Contact.Email">Email address <span>*</span></label><input asp-for="Contact.Email" placeholder="you@example.com" autocomplete="email" /><span asp-validation-for="Contact.Email" class="field-error"></span></div>
+            <div><label asp-for="Contact.Phone">Phone (optional)</label><input asp-for="Contact.Phone" placeholder="Your number" autocomplete="tel" /><span asp-validation-for="Contact.Phone" class="field-error"></span></div>
+        </div>
+        <div class="form-row">
+            <label asp-for="Contact.ProjectType">What are you planning?</label>
+            <select asp-for="Contact.ProjectType">
+                <option value="">Choose a project type</option><option>Home construction</option><option>Boundary wall</option><option>Partition wall</option><option>Commercial building</option><option>Other</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <label asp-for="Contact.Message">A little about your project <span>*</span></label>
+            <textarea asp-for="Contact.Message" rows="4" placeholder="Location, approximate size, timing — anything that helps us understand your project."></textarea>
+            <span asp-validation-for="Contact.Message" class="field-error"></span>
+        </div>
+        <button class="button button-dark submit-button" type="submit">Send my enquiry <span aria-hidden="true">↗</span></button>
+        <p class="form-privacy">Your details are only used to respond to your enquiry.</p>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
